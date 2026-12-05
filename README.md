@@ -1,13 +1,13 @@
 # Mac LaTeX Setup
 
-在 macOS 上搭建可本地编译的 LaTeX 学术写作环境。安装脚本会检测 MacTeX 或 TeX Live、VS Code 和 LaTeX Workshop，按需补装组件，并编译一份中英双语统计学示例报告。可以双击运行，也可以作为 Codex Skill 调用。
+在 macOS 上搭建可本地编译的 LaTeX 学术写作环境。安装脚本会检测 MacTeX 或 TeX Live、VS Code 和 LaTeX Workshop，按需补装组件，并分别编译中文和英文示例。可以双击运行，也可以作为 Codex Skill 调用。
 
 ## 快速开始
 
 1. 从 [GitHub Releases](https://github.com/Aquila-CCG/mac-latex-setup/releases/latest) 下载 `mac-latex-setup.zip` 并解压。
 2. 双击解压目录中的 `Setup.command`。安装 MacTeX 或补齐系统级宏包时，按终端提示完成管理员授权。安装包下载和扩展安装需要网络。
 3. 完成后，在 VS Code 中打开整个 `~/Documents/Academic-Workspace` 文件夹。首次可通过命令面板（`⌘⇧P`）运行 **LaTeX Workshop: View LaTeX PDF file**，在右侧打开预览。
-4. 在 `main.tex` 改一处标题并保存。右侧 PDF 随编译更新，输出位于 `build/main.pdf`。
+4. 打开 `examples/zh/main.tex` 或 `examples/en/main.tex`，修改标题并保存。PDF 会更新到该示例目录下的 `build/main.pdf`。
 
 如果 Finder 阻止运行，可以在终端进入解压目录，用 Bash 启动同一个安装脚本：
 
@@ -52,16 +52,15 @@
 
 ~~~text
 Academic-Workspace/
-├── main.tex                 主文件，包含标题、作者和章节入口
-├── preamble.tex             导言区，集中管理宏包
-├── sections/                数据、方法、结果与讨论
-├── figures/                 矢量图及其 LaTeX 源码
-├── references.bib           BibLaTeX 文献数据库
 ├── .vscode/settings.json    保存构建与右侧预览配置
-└── build/main.pdf           编译生成的报告
+└── examples/
+    ├── zh/                  中文报告，含分章节源码和编译说明
+    │   └── build/main.pdf   中文示例输出
+    └── en/                  英文报告，含公式、图表和参考文献
+        └── build/main.pdf   英文示例输出
 ~~~
 
-示例包含中英文、编号公式、三线表、图片、交叉引用和参考文献。脚本会检查 PDF 和 Biber 输出，并检查编译日志中的缺字和未解析引用。
+两份独立示例均包含编号公式、三线表、图片、交叉引用和参考文献。脚本会检查 PDF 和 Biber 输出，并检查编译日志中的缺字和未解析引用。
 
 ## 常见问题
 

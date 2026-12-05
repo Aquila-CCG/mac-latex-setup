@@ -1,0 +1,42 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\title{Comparing Mean Test Scores}
+\author{Your name}
+\date{\today}
+\begin{document}
+\maketitle
+\begin{abstract}
+This example reports the difference in mean test scores between two independent groups.
+\end{abstract}
+\section{Methods}
+We estimate the difference in population means using the difference in sample means.
+The standard error allows for unequal group variances \autocite{welch1947}.
+\begin{equation}
+\label{eq:se}
+\widehat{\Delta}=\bar{x}_B-\bar{x}_A,\qquad
+\operatorname{SE}(\widehat{\Delta})=\sqrt{\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}}.
+\end{equation}
+\section{Results}
+Table~\ref{tab:summary} and Figure~\ref{fig:means} summarize the example data.
+Using Equation~\eqref{eq:se}, the estimated difference is 4.2 points with a standard error of 2.33 points.
+\begin{table}[htbp]
+\centering
+\caption{Descriptive statistics for test scores}
+\label{tab:summary}
+\begin{tabular}{l S[table-format=2.0] S[table-format=2.1] S[table-format=1.1]}
+\toprule
+Group & {Sample size} & {Mean} & {Standard deviation}\\
+\midrule
+A & 20 & 72.4 & 7.0\\
+B & 20 & 76.6 & 7.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.56\linewidth]{figures/group-means.pdf}
+\caption{Mean test scores by group}
+\label{fig:means}
+\end{figure}
+\printbibliography
+\end{document}

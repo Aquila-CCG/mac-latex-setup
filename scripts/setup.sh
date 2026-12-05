@@ -135,7 +135,8 @@ if [[ -e "$workspace" || -L "$workspace" ]]; then
   printf '工作区已存在，保留原文件。用临时副本验证编译。\n'
   mkdir "$scratch/test"
   cp -R "$skill/assets/template/." "$scratch/test/"
-  verify_and_build "$scratch/test"
+  verify_and_build "$scratch/test/examples/zh"
+  verify_and_build "$scratch/test/examples/en"
 else
   parent="$(dirname "$workspace")"
   mkdir -p "$parent"
@@ -148,7 +149,8 @@ else
   [[ ! -e "$workspace" && ! -L "$workspace" ]] || die "目标目录已出现，保留其内容。"
   /usr/bin/perl -e 'rename($ARGV[0], $ARGV[1]) or die "rename: $!"' "$staging" "$workspace"
   staging=
-  verify_and_build "$workspace"
-  printf '测试 PDF：%s/build/main.pdf\n' "$workspace"
+  verify_and_build "$workspace/examples/zh"
+  verify_and_build "$workspace/examples/en"
+  printf '中文示例：%s/examples/zh/build/main.pdf\n英文示例：%s/examples/en/build/main.pdf\n' "$workspace" "$workspace"
 fi
 printf '验证完成。请在 VS Code 打开 %s 并使用 LaTeX Workshop 右侧预览。\n' "$workspace"
