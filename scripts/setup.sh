@@ -68,7 +68,6 @@ if [[ "$workspace" == --check ]]; then
   exit 0
 fi
 [[ "$workspace" == /* && "$workspace" != / && "$workspace" != */ ]] || die "请提供不带末尾斜线的绝对工作区路径。"
-[[ -n "$code_cli" ]] || die "请先安装或打开 VS Code，或让 code 命令在 PATH 中可用。"
 scratch="$(mktemp -d "${TMPDIR:-/tmp}/mac-latex-setup.XXXXXXXX")"
 if [[ -z "$texbin" ]]; then
   [[ -t 0 ]] || die "全新安装需要管理员授权，请在 Mac 的终端运行此脚本。"
@@ -95,6 +94,23 @@ if [[ ${#packages[@]} -gt 0 ]]; then
   fi
   check_packages
   [[ ${#packages[@]} -eq 0 ]] || die "组件仍有缺失，请检查 tlmgr 的输出。"
+fi
+
+if [[ -z "$code_cli" ]]; then
+  printf '正在从 Microsoft 下载 VS Code。\n'
+  /usr/bin/curl --fail --location --proto '=https' --proto-redir '=https' --retry 2 \
+    --output "$scratch/vscode.zip" 'https://update.code.visualstudio.com/latest/darwin-universal/stable'
+  /usr/bin/ditto -x -k "$scratch/vscode.zip" "$scratch/vscode"
+  downloaded_app="$scratch/vscode/Visual Studio Code.app"
+  /usr/bin/codesign --verify --deep --strict -R='anchor apple generic and certificate leaf[subject.OU] = "UBF8T346G9" and identifier "com.microsoft.VSCode"' "$downloaded_app"
+  /usr/sbin/spctl --assess --type execute "$downloaded_app"
+  app="$HOME/Applications/Visual Studio Code.app"
+  if [[ ! -e "$app" && ! -L "$app" ]]; then
+    mkdir -p "$HOME/Applications"
+    /bin/mv -n "$downloaded_app" "$app"
+  fi
+  code_cli="$app/Contents/Resources/app/bin/code"
+  [[ -x "$code_cli" ]] || die "无法使用新安装的 VS Code。"
 fi
 
 extensions="$("$code_cli" --list-extensions)"
