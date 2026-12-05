@@ -1,0 +1,13 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\begin{document}
+\begin{tikzpicture}[x=.38cm,y=.75cm]
+  \draw[->] (0,0) -- (16,0) node[right]{Score};
+  \foreach \offset/\score in {0/65,5/70,10/75,15/80}
+    \draw (\offset,.08) -- (\offset,-.08) node[below]{\score};
+  \node[left] at (0,1) {A};
+  \node[left] at (0,2) {B};
+  \fill[blue!70!black] (7.4,1) circle[radius=2.5pt] node[right=3pt]{72.4};
+  \fill[blue!70!black] (11.6,2) circle[radius=2.5pt] node[right=3pt]{76.6};
+\end{tikzpicture}
+\end{document}

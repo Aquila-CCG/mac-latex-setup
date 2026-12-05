@@ -1,0 +1,23 @@
+% !TeX root = ../main.tex
+\section{结果}
+表~\ref{tab:summary}汇总了样本数据。根据式~\eqref{eq:welch}，
+B 组比 A 组高 4.2 分，均值差的标准误约为 2.33 分。
+\begin{table}[htbp]
+\centering
+\caption{各组测验成绩描述统计}
+\label{tab:summary}
+\begin{tabular}{l S[table-format=2.0] S[table-format=2.1] S[table-format=1.1]}
+\toprule
+组别 & {样本量} & {均值} & {标准差}\\
+\midrule
+A & 20 & 72.4 & 7.0\\
+B & 20 & 76.6 & 7.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.56\linewidth]{figures/group-means.pdf}
+\caption{两组测验均值。横轴为测验分数。}
+\label{fig:means}
+\end{figure}

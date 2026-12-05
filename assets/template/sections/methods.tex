@@ -1,0 +1,10 @@
+% !TeX root = ../main.tex
+\section{统计方法}
+用样本均值之差估计总体均值之差。两组方差可不同，标准误采用 Welch 方法
+\autocite{welch1947}。
+\begin{equation}
+\label{eq:welch}
+\widehat{\Delta}=\bar{x}_B-\bar{x}_A,\qquad
+\operatorname{SE}(\widehat{\Delta})=
+\sqrt{\frac{s_A^2}{n_A}+\frac{s_B^2}{n_B}}.
+\end{equation}
